@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up — FeastRoyal</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+      padding: 100px 16px 60px;
+    }
+    .auth-page::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 65%);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .auth-dots {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(201,168,76,0.05) 1px, transparent 1px);
+      background-size: 40px 40px; pointer-events: none;
+    }
+    .auth-card {
+      position: relative; z-index: 2;
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 48px 44px;
+      width: 100%; max-width: 480px;
+      box-shadow: var(--shadow-lg);
+    }
+    .auth-logo {
+      text-align: center; margin-bottom: 32px;
+    }
+    .auth-logo .brand-icon-lg {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: var(--radius);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 22px; color: #000; margin-bottom: 14px;
+    }
+    .auth-logo h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 700; color: #fff; margin-bottom: 4px;
+    }
+    .auth-logo h2 span { color: var(--gold); }
+    .auth-logo p { color: var(--text-muted); font-size: 13px; }
+    .auth-divider {
+      text-align: center; position: relative; margin: 22px 0;
+    }
+    .auth-divider::before {
+      content: ''; position: absolute; top: 50%; left: 0; right: 0;
+      height: 1px; background: var(--border);
+    }
+    .auth-divider span {
+      position: relative; background: var(--dark2);
+      padding: 0 14px; color: var(--text-muted); font-size: 12px; letter-spacing: 1px;
+    }
+    .auth-footer-link {
+      text-align: center; margin-top: 24px;
+      font-size: 14px; color: var(--text-muted);
+    }
+    .auth-footer-link a { color: var(--gold); font-weight: 600; }
+    .auth-footer-link a:hover { color: var(--gold-light); }
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #000; font-weight: 700; font-family: 'Jost', sans-serif;
+      font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 15px; border-radius: var(--radius); border: none;
+      cursor: pointer; transition: var(--transition); margin-top: 8px;
+    }
+    .btn-submit:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.35); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .welcome-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(201,168,76,0.3);
+      background: rgba(201,168,76,0.06);
+      color: var(--gold); font-size: 11px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 2px; margin-bottom: 10px;
+    }
+    .terms-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 20px; margin-top: 4px;
+    }
+    .terms-row input[type="checkbox"] {
+      accent-color: var(--gold); width: 15px; height: 15px; margin-top: 2px; flex-shrink: 0;
+    }
+    .terms-row label { font-size: 13px; color: var(--text-muted); cursor: pointer; }
+    .terms-row a { color: var(--gold); }
+    .strength-bar {
+      height: 3px; border-radius: 2px; margin-top: 6px;
+      background: var(--border); overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%; width: 0%; border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .strength-label { font-size: 11px; margin-top: 4px; }
+    @media(max-width:480px) {
+      .auth-card { padding: 36px 24px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="main-navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="brand-icon"><i class="fas fa-crown"></i></div>
+      Feast<span>Royal</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html">Cart</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="cart.html" class="nav-icon-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge-num" id="cartBadge">0</span>
+      </a>
+      <div class="auth-dropdown" id="authDropdown">
+        <button class="btn-nav-cta" onclick="toggleAuthMenu(event)">Account <i class="fas fa-chevron-down" style="font-size:10px;margin-left:4px;"></i></button>
+        <div class="auth-menu" id="authMenu">
+          <a href="login.html" class="auth-menu-item"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+          <a href="register.html" class="auth-menu-item"><i class="fas fa-user-plus"></i> Sign Up</a>
+        </div>
+      </div>
+      <button class="nav-toggler" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <!-- <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="cart.html">Cart</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Sign In</a>
+    <a href="register.html" class="active">Sign Up</a>
+  </div> -->
+</nav>
+
+<!-- REGISTER PAGE -->
+<div class="auth-page">
+  <div class="auth-dots"></div>
+  <div class="auth-card">
+
+    <div class="auth-logo">
+      <div class="brand-icon-lg"><i class="fas fa-crown"></i></div>
+      <div class="welcome-tag"><i class="fas fa-user-plus" style="font-size:9px;"></i> Create Account</div>
+      <h2>Join Feast<span>Royal</span></h2>
+      <p>Sign up free and get 30% off your first order</p>
+    </div>
+
+    <div id="alertErr" class="alert-err"><i class="fas fa-exclamation-circle me-2"></i><span id="errMsg"></span></div>
+    <div id="alertOk" class="alert-ok"><i class="fas fa-check-circle me-2"></i><span id="okMsg"></span></div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-user fi"></i>
+          <input type="text" class="form-input" id="firstName" placeholder="Ali"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name</label>
+        <div class="input-icon-wrap">
+          <i class="fas fa-user fi"></i>
+          <input type="text" class="form-input" id="lastName" placeholder="Raza"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <div class="input-icon-wrap">
+        <i class="fas fa-envelope fi"></i>
+        <input type="email" class="form-input" id="regEmail" placeholder="you@example.com"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Phone Number</label>
+      <div class="input-icon-wrap">
+        <i class="fas fa-phone fi"></i>
+        <input type="tel" class="form-input" id="regPhone" placeholder="+92 300 0000000"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <div class="input-icon-wrap">
+        <i class="fas fa-lock fi"></i>
+        <input type="password" class="form-input" id="regPass" placeholder="Min. 8 characters" oninput="checkStrength(this.value)"/>
+        <span class="toggle-eye" onclick="togglePass('regPass', this)"><i class="fas fa-eye"></i></span>
+      </div>
+      <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+      <div class="strength-label" id="strengthLabel" style="color:var(--text-muted);"></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Confirm Password</label>
+      <div class="input-icon-wrap">
+        <i class="fas fa-lock fi"></i>
+        <input type="password" class="form-input" id="regPass2" placeholder="Re-enter password"/>
+        <span class="toggle-eye" onclick="togglePass('regPass2', this)"><i class="fas fa-eye"></i></span>
+      </div>
+    </div>
+
+    <div class="terms-row">
+      <input type="checkbox" id="agreeTerms"/>
+      <label for="agreeTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+    </div>
+
+    <button class="btn-submit" onclick="handleRegister()">
+      <i class="fas fa-user-plus me-2"></i> Create Account
+    </button>
+
+    <div class="auth-divider"><span>or</span></div>
+
+    <div class="auth-footer-link">
+      Already have an account? <a href="login.html">Sign In</a>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart-common.js"></script>
+<script src="assets/js/auth-ui.js"></script>
+<script>
+  // Cart badge
+  refreshCartBadge();
+
+  function togglePass(inputId, icon) {
+    const inp = document.getElementById(inputId);
+    const isText = inp.type === 'text';
+    inp.type = isText ? 'password' : 'text';
+    icon.innerHTML = isText ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+  }
+
+  function checkStrength(val) {
+    const fill = document.getElementById('strengthFill');
+    const label = document.getElementById('strengthLabel');
+    if(!val) { fill.style.width='0%'; label.textContent=''; return; }
+    let score = 0;
+    if(val.length >= 8) score++;
+    if(/[A-Z]/.test(val)) score++;
+    if(/[0-9]/.test(val)) score++;
+    if(/[^A-Za-z0-9]/.test(val)) score++;
+    const levels = [
+      {w:'25%', color:'#e94545', text:'Weak'},
+      {w:'50%', color:'#f0a500', text:'Fair'},
+      {w:'75%', color:'#1cc88a', text:'Good'},
+      {w:'100%',color:'#00d4aa', text:'Strong'},
+    ];
+    const l = levels[score-1] || levels[0];
+    fill.style.width = l.w;
+    fill.style.background = l.color;
+    label.textContent = 'Strength: ' + l.text;
+    label.style.color = l.color;
+  }
+
+  function showToast(msg) {
+    document.getElementById('toastMsg').textContent = msg;
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 3000);
+  }
+
+  async function handleRegister() {
+    const first   = document.getElementById('firstName').value.trim();
+    const last    = document.getElementById('lastName').value.trim();
+    const email   = document.getElementById('regEmail').value.trim();
+    const phone   = document.getElementById('regPhone').value.trim();
+    const pass    = document.getElementById('regPass').value;
+    const pass2   = document.getElementById('regPass2').value;
+    const agreed  = document.getElementById('agreeTerms').checked;
+
+    const errBox = document.getElementById('alertErr');
+    const okBox  = document.getElementById('alertOk');
+    errBox.style.display = 'none';
+    okBox.style.display  = 'none';
+
+    const setErr = (msg) => {
+      document.getElementById('errMsg').textContent = msg;
+      errBox.style.display = 'block';
+    };
+
+    if(!first || !last)       { setErr('Please enter your full name.'); return; }
+    if(!email)                { setErr('Please enter a valid email address.'); return; }
+    if(!phone)                { setErr('Please enter your phone number.'); return; }
+    if(pass.length < 8)       { setErr('Password must be at least 8 characters.'); return; }
+    if(pass !== pass2)        { setErr('Passwords do not match.'); return; }
+    if(!agreed)               { setErr('Please agree to the terms to continue.'); return; }
+
+    try {
+      const data = await apiFetch('/auth/register', {
+        method: 'POST',
+        body: JSON.stringify({ firstName: first, lastName: last, email, phone, password: pass })
+      });
+
+      // Log the person straight in and carry over anything in their guest cart
+      localStorage.setItem('fr_token', data.token);
+      localStorage.setItem('fr_user', JSON.stringify(data.user));
+      await mergeGuestCartIntoServer();
+
+      document.getElementById('okMsg').textContent = 'Account created! Redirecting...';
+      okBox.style.display = 'block';
+      showToast('Welcome to FeastRoyal, ' + first + '! 🎉');
+
+      setTimeout(() => { window.location.href = 'index.html'; }, 1800);
+    } catch (e) {
+      setErr(e.message || 'Something went wrong. Please try again.');
+    }
+  }
+
+  // Auth dropdown
+  function toggleAuthMenu(e) {
+    e.stopPropagation();
+    document.getElementById('authMenu').classList.toggle('open');
+  }
+  document.addEventListener('click', () => {
+    document.getElementById('authMenu').classList.remove('open');
+  });
+</script>
+</body>
+</html>

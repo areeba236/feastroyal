@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FeastRoyal — Premium Food Ordering</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height:100vh; display:flex; align-items:center;
+      background:#0a0a0a; position:relative; overflow:hidden;
+    }
+    .hero-bg-text {
+      position:absolute; right:-40px; top:50%; transform:translateY(-50%);
+      font-family:'Cormorant Garamond',serif; font-size:22vw; font-weight:700;
+      color:rgba(201,168,76,0.04); pointer-events:none; line-height:1; user-select:none;
+    }
+    .hero-glow {
+      position:absolute; width:700px; height:700px; border-radius:50%;
+      background:radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 65%);
+      right:-100px; top:50%; transform:translateY(-50%); pointer-events:none;
+    }
+    .hero-dots {
+      position:absolute; inset:0;
+      background-image:radial-gradient(rgba(201,168,76,0.06) 1px, transparent 1px);
+      background-size:44px 44px; pointer-events:none;
+    }
+    .hero-content { position:relative; z-index:2; padding:100px 0 60px; }
+    .hero-tag {
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid rgba(201,168,76,0.35); background:rgba(201,168,76,0.06);
+      color:var(--gold); font-size:12px; font-weight:600;
+      letter-spacing:2px; text-transform:uppercase;
+      padding:8px 18px; border-radius:2px; margin-bottom:28px;
+    }
+    .dot-pulse {
+      width:7px; height:7px; background:var(--gold);
+      border-radius:50%; animation:pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+    .hero-title { font-size:clamp(2.4rem,6.5vw,6rem); line-height:1.02; margin-bottom:24px; color:#fff; }
+    .hero-title .gold-italic { color:var(--gold); font-style:italic; }
+    .hero-sub { font-size:1.05rem; color:var(--text-muted); max-width:480px; line-height:1.8; margin-bottom:40px; }
+    .hero-stats { display:flex; gap:32px; margin-top:56px; padding-top:40px; border-top:1px solid var(--border); flex-wrap:wrap; }
+    .h-stat-num { font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:700; color:var(--gold); display:block; line-height:1; }
+    .h-stat-lbl { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-top:4px; display:block; }
+
+    /* Hero image */
+    .hero-img-wrap { position:relative; height:580px; display:flex; align-items:center; justify-content:center; }
+    .hero-plate {
+      width:340px; height:340px; border-radius:50%; object-fit:cover;
+      border:2px solid var(--border);
+      box-shadow:0 0 80px rgba(201,168,76,0.2), var(--shadow-lg);
+      animation:floatImg 4s ease-in-out infinite;
+    }
+    @keyframes floatImg { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+    .hero-ring { position:absolute; width:410px; height:410px; border-radius:50%; border:1px dashed rgba(201,168,76,0.2); animation:spin 20s linear infinite; }
+    .hero-ring2 { position:absolute; width:490px; height:490px; border-radius:50%; border:1px solid rgba(201,168,76,0.07); animation:spin 35s linear infinite reverse; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .fc-badge {
+      position:absolute; background:var(--dark2); border:1px solid var(--border);
+      border-radius:var(--radius); padding:10px 16px;
+      display:flex; align-items:center; gap:10px;
+      font-size:13px; font-weight:600; color:var(--text);
+      box-shadow:var(--shadow-gold); animation:floatBadge 3s ease-in-out infinite;
+    }
+    .fc-badge i { color:var(--gold); }
+    .fc-badge.b1 { top:80px; left:10px; animation-delay:0s; }
+    .fc-badge.b2 { bottom:90px; right:0; animation-delay:1.2s; }
+    .fc-badge.b3 { top:240px; right:-10px; animation-delay:0.6s; }
+    @keyframes floatBadge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+    @media(max-width:991px) {
+      .hero-img-wrap { height:380px; }
+      .hero-plate { width:250px; height:250px; }
+      .hero-ring { width:300px; height:300px; }
+      .hero-ring2 { width:360px; height:360px; }
+      .fc-badge { font-size:11px; padding:8px 12px; }
+      .fc-badge.b1 { top:30px; left:0; }
+      .fc-badge.b2 { bottom:30px; right:0; }
+      .fc-badge.b3 { display:none; }
+    }
+    @media(max-width:576px) {
+      .hero-content { padding:90px 0 30px; }
+      .hero-img-wrap { height:280px; margin-top:20px; }
+      .hero-plate { width:180px; height:180px; }
+      .hero-ring { width:220px; height:220px; }
+      .hero-ring2 { width:270px; height:270px; }
+      .fc-badge { display:none; }
+      .hero-stats { gap:20px; }
+      .h-stat-num { font-size:1.8rem; }
+    }
+
+    /* ── CATEGORIES ── */
+    .cat-card {
+      background:var(--dark2); border:1px solid var(--border);
+      border-radius:var(--radius); padding:24px 16px;
+      text-align:center; cursor:pointer; transition:var(--transition);
+    }
+    .cat-card:hover { border-color:var(--gold); box-shadow:var(--shadow-gold); transform:translateY(-4px); }
+    .cat-icon {
+      width:64px; height:64px; border-radius:50%;
+      background:rgba(201,168,76,0.08); border:1px solid var(--border);
+      display:flex; align-items:center; justify-content:center;
+      font-size:26px; margin:0 auto 14px; transition:var(--transition);
+    }
+    .cat-card:hover .cat-icon { background:var(--gold); border-color:var(--gold); }
+    .cat-card:hover .cat-icon i { color:#000; }
+    .cat-icon i { color:var(--gold); transition:var(--transition); }
+    .cat-name { font-size:0.95rem; font-weight:600; color:var(--text); margin-bottom:4px; }
+    .cat-count { font-size:12px; color:var(--text-muted); }
+
+    /* ── FEATURED DISHES ── */
+    .dish-card {
+      background:var(--dark2); border:1px solid var(--border);
+      border-radius:var(--radius); overflow:hidden;
+      transition:var(--transition); height:100%;
+    }
+    .dish-card:hover { border-color:var(--border-hover); box-shadow:var(--shadow-gold); transform:translateY(-6px); }
+    .dish-img { position:relative; height:200px; overflow:hidden; background:var(--dark3); }
+    .dish-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease; }
+    .dish-card:hover .dish-img img { transform:scale(1.06); }
+    .dish-badge {
+      position:absolute; top:12px; left:12px;
+      background:var(--gold); color:#000;
+      font-size:10px; font-weight:700; letter-spacing:1px;
+      text-transform:uppercase; padding:4px 10px; border-radius:2px;
+    }
+    .dish-badge.new-badge { background:#1cc88a; color:#fff; }
+    .dish-actions {
+      position:absolute; top:12px; right:12px;
+      display:flex; flex-direction:column; gap:8px;
+      opacity:0; transform:translateX(10px); transition:var(--transition);
+    }
+    .dish-card:hover .dish-actions { opacity:1; transform:translateX(0); }
+    .da-btn {
+      width:34px; height:34px; background:var(--dark); border:1px solid var(--border);
+      border-radius:2px; color:var(--text-muted); font-size:13px;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; transition:var(--transition);
+    }
+    .da-btn:hover { background:var(--gold); color:#000; border-color:var(--gold); }
+    .dish-body { padding:18px; }
+    .dish-cat { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); }
+    .dish-name { font-size:1.1rem; font-weight:700; color:var(--text); margin:8px 0 4px; }
+    .dish-stars { color:var(--gold); font-size:12px; }
+    .dish-stars span { color:var(--text-muted); font-size:11px; margin-left:4px; }
+    .dish-footer { display:flex; align-items:center; justify-content:space-between; margin-top:14px; }
+    .dish-price { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:700; color:var(--gold); }
+    .dish-price .old-p { font-size:0.85rem; color:var(--text-muted); text-decoration:line-through; margin-left:6px; font-family:'Jost',sans-serif; }
+    .btn-add-cart {
+      background:var(--gold); color:#000; border:none;
+      width:36px; height:36px; border-radius:2px;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; font-size:15px; transition:var(--transition);
+    }
+    .btn-add-cart:hover { background:var(--gold-light); transform:scale(1.1); }
+
+    /* ── PROMO BANNER ── */
+    .promo-banner {
+      background:linear-gradient(135deg,#111 0%,#1a1400 50%,#111 100%);
+      border:1px solid var(--border); border-radius:var(--radius);
+      padding:50px 40px; position:relative; overflow:hidden;
+    }
+    .promo-banner::before {
+      content:''; position:absolute; right:0; top:0; bottom:0; width:40%;
+      background:radial-gradient(ellipse at right center, rgba(201,168,76,0.12) 0%, transparent 70%);
+    }
+    .promo-tag { display:inline-block; background:var(--gold); color:#000; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:5px 14px; border-radius:2px; margin-bottom:16px; }
+    .promo-title { font-size:clamp(1.8rem,4vw,3rem); color:#fff; margin-bottom:12px; }
+    .promo-title em { color:var(--gold); }
+    .promo-sub { color:var(--text-muted); margin-bottom:24px; }
+    .timer-row { display:flex; gap:12px; margin-bottom:28px; flex-wrap:wrap; }
+    .t-box {
+      background:rgba(0,0,0,0.4); border:1px solid var(--border);
+      border-radius:var(--radius); padding:12px 16px; text-align:center; min-width:70px;
+    }
+    .t-num { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:700; color:var(--gold); display:block; }
+    .t-lbl { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); }
+
+    /* ── HOW IT WORKS ── */
+    .step-card { text-align:center; padding:10px; }
+    .step-num {
+      width:64px; height:64px; border-radius:50%;
+      border:1px solid var(--border); background:rgba(201,168,76,0.06);
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:var(--gold);
+      margin:0 auto 20px;
+    }
+    .step-card h5 { color:var(--text); font-size:1.1rem; margin-bottom:8px; }
+    .step-card p { color:var(--text-muted); font-size:14px; line-height:1.7; }
+    .step-arrow { color:var(--border); font-size:1.5rem; display:flex; align-items:center; justify-content:center; padding-top:30px; }
+
+    /* ── TESTIMONIALS ── */
+    .testi-card {
+      background:var(--dark2); border:1px solid var(--border);
+      border-radius:var(--radius); padding:26px;
+    }
+    .testi-stars { color:var(--gold); font-size:14px; margin-bottom:14px; }
+    .testi-text { color:var(--text-muted); font-size:14px; line-height:1.8; font-style:italic; margin-bottom:20px; }
+    .testi-author img { width:46px; height:46px; border-radius:50%; border:2px solid var(--gold); object-fit:cover; }
+    .testi-author strong { color:var(--text); font-size:14px; }
+    .testi-author small { color:var(--text-muted); font-size:12px; }
+
+    @media(max-width:576px) {
+      .promo-banner { padding:30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="main-navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="brand-icon"><i class="fas fa-crown"></i></div>
+      Feast<span>Royal</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html">Cart</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="cart.html" class="nav-icon-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge-num" id="cartBadge">0</span>
+      </a>
+      <div class="auth-dropdown" id="authDropdown">
+        <button class="btn-nav-cta" onclick="toggleAuthMenu(event)">Account <i class="fas fa-chevron-down" style="font-size:10px;margin-left:4px;"></i></button>
+        <div class="auth-menu" id="authMenu">
+          <a href="login.html" class="auth-menu-item"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+          <a href="register.html" class="auth-menu-item"><i class="fas fa-user-plus"></i> Sign Up</a>
+        </div>
+      </div>
+      <button class="nav-toggler" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <!-- <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="active">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="cart.html">Cart</a>
+    <a href="contact.html">Contact</a>
+  </div> -->
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-bg-text">FEAST</div>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 col-md-12">
+        <div class="hero-content">
+          <div class="hero-tag"><span class="dot-pulse"></span>Now Delivering Across the City</div>
+          <h1 class="hero-title">
+            Exquisite Dining<br>
+            <em class="gold-italic">Delivered</em> to<br>
+            Your Door
+          </h1>
+          <p class="hero-sub">Restaurant-quality meals crafted by master chefs. Order in minutes, delivered in 30. No compromise on taste.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="menu.html" class="btn-gold">Explore Menu <i class="fas fa-arrow-right"></i></a>
+            <a href="register.html" class="btn-outline-gold">Join Free <i class="fas fa-user-plus"></i></a>
+          </div>
+          <div class="hero-stats">
+            <div><span class="h-stat-num">50+</span><span class="h-stat-lbl">Dishes</span></div>
+            <div><span class="h-stat-num">30m</span><span class="h-stat-lbl">Delivery</span></div>
+            <div><span class="h-stat-num">4.9★</span><span class="h-stat-lbl">Rating</span></div>
+            <div><span class="h-stat-num">24/7</span><span class="h-stat-lbl">Support</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-12">
+        <div class="hero-img-wrap">
+          <div class="hero-ring"></div>
+          <div class="hero-ring2"></div>
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&h=500&fit=crop&crop=center" class="hero-plate" alt="Premium Dish"/>
+          <div class="fc-badge b1"><i class="fas fa-fire-alt"></i> Chef's Special Today</div>
+          <div class="fc-badge b2"><i class="fas fa-truck"></i> Free delivery over $30</div>
+          <div class="fc-badge b3"><i class="fas fa-star"></i> 4.9 Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="py-5" style="background:var(--dark);">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="sec-label">Browse By Category</span>
+      <h2 class="sec-title">What Are You <em>Craving?</em></h2>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="cat-card" onclick="window.location='menu.html?cat=burgers'">
+          <div class="cat-icon"><i class="fas fa-hamburger"></i></div>
+          <div class="cat-name">Burgers</div>
+          <div class="cat-count">12 Items</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="cat-card" onclick="window.location='menu.html?cat=pizza'">
+          <div class="cat-icon"><i class="fas fa-pizza-slice"></i></div>
+          <div class="cat-name">Pizza</div>
+          <div class="cat-count">9 Items</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="cat-card" onclick="window.location='menu.html?cat=sushi'">
+          <div class="cat-icon"><i class="fas fa-fish"></i></div>
+          <div class="cat-name">Sushi</div>
+          <div class="cat-count">15 Items</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="cat-card" onclick="window.location='menu.html?cat=pasta'">
+          <div class="cat-icon"><i class="fas fa-utensils"></i></div>
+          <div class="cat-name">Pasta</div>
+          <div class="cat-count">8 Items</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="cat-card" onclick="window.location='menu.html?cat=desserts'">
+          <div class="cat-icon"><i class="fas fa-ice-cream"></i></div>
+          <div class="cat-name">Desserts</div>
+          <div class="cat-count">11 Items</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="cat-card" onclick="window.location='menu.html?cat=drinks'">
+          <div class="cat-icon"><i class="fas fa-cocktail"></i></div>
+          <div class="cat-name">Drinks</div>
+          <div class="cat-count">7 Items</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED DISHES -->
+<section class="py-5" style="background:var(--black);">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-5 flex-wrap gap-3">
+      <div>
+        <span class="sec-label">Hand-Picked Favourites</span>
+        <h2 class="sec-title mb-0">Today's <em>Specials</em></h2>
+      </div>
+      <a href="menu.html" class="btn-outline-gold">Full Menu <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="row g-4" id="featuredDishes"></div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="py-5" style="background:var(--dark);">
+  <div class="container">
+    <div class="promo-banner">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <span class="promo-tag">Limited Time Offer</span>
+          <h2 class="promo-title">Get 30% OFF Your <em>First Order</em></h2>
+          <p class="promo-sub">Use code <strong style="color:var(--gold)">FEAST30</strong> at checkout. Valid for new customers only.</p>
+          <div class="timer-row">
+            <div class="t-box"><span class="t-num" id="th">00</span><span class="t-lbl">Hrs</span></div>
+            <div class="t-box"><span class="t-num" id="tm">00</span><span class="t-lbl">Min</span></div>
+            <div class="t-box"><span class="t-num" id="ts">00</span><span class="t-lbl">Sec</span></div>
+          </div>
+          <a href="menu.html" class="btn-gold">Order Now <i class="fas fa-fire-alt"></i></a>
+        </div>
+        <div class="col-lg-5 text-center mt-4 mt-lg-0">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop" style="border-radius:4px;border:1px solid var(--border);box-shadow:var(--shadow-gold);width:100%;max-width:360px;" alt="Promo"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="py-5" style="background:var(--black);">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="sec-label">Simple Process</span>
+      <h2 class="sec-title">How It <em>Works</em></h2>
+    </div>
+    <div class="row align-items-center text-center g-0">
+      <div class="col-md-3"><div class="step-card"><div class="step-num">01</div><h5>Browse Menu</h5><p>Explore our curated menu of premium dishes from top chefs.</p></div></div>
+      <div class="col-md-1 d-none d-md-flex step-arrow"><i class="fas fa-chevron-right"></i></div>
+      <div class="col-md-3"><div class="step-card"><div class="step-num">02</div><h5>Add to Cart</h5><p>Select your favourites and customise your order easily.</p></div></div>
+      <div class="col-md-1 d-none d-md-flex step-arrow"><i class="fas fa-chevron-right"></i></div>
+      <div class="col-md-4"><div class="step-card"><div class="step-num">03</div><h5>Fast Delivery</h5><p>Sit back and enjoy — your food arrives hot in 30 minutes.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-5" style="background:var(--dark);">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="sec-label">Customer Reviews</span>
+      <h2 class="sec-title">What They <em>Say</em></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Honestly the best food delivery I've ever tried. The presentation and taste were both restaurant-level."</p>
+          <div class="testi-author d-flex align-items-center gap-3">
+            <img src="https://i.pravatar.cc/50?img=11" alt=""/>
+            <div><strong>Ali Raza</strong><br><small>Lahore</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Delivery was super fast and the food was still hot. The sushi platter was absolutely stunning."</p>
+          <div class="testi-author d-flex align-items-center gap-3">
+            <img src="https://i.pravatar.cc/50?img=5" alt=""/>
+            <div><strong>Sara Khan</strong><br><small>Karachi</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★☆</div>
+          <p class="testi-text">"Great variety, fair prices. The truffle burger alone is worth 5 stars. Will order again for sure!"</p>
+          <div class="testi-author d-flex align-items-center gap-3">
+            <img src="https://i.pravatar.cc/50?img=33" alt=""/>
+            <div><strong>Usman Ahmed</strong><br><small>Islamabad</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="f-brand-name"><i class="fas fa-crown" style="color:var(--gold);font-size:1.2rem;"></i>Feast<span>Royal</span></div>
+      <p class="f-desc">Premium food ordering platform. Restaurant-quality meals delivered to your door in 30 minutes or less. Taste the luxury.</p>
+      <div class="f-social">
+        <a href="#" class="soc-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="soc-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="soc-btn"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="soc-btn"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="f-head">Quick Links</div>
+      <ul class="f-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="cart.html">My Cart</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-head">Account</div>
+      <ul class="f-links">
+        <li><a href="login.html">Sign In</a></li>
+        <li><a href="register.html">Sign Up</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-head">Contact</div>
+      <ul class="f-links" style="color:var(--text-muted);">
+        <li style="display:flex;gap:8px;margin-bottom:10px;font-size:14px;"><i class="fas fa-map-marker-alt mt-1" style="color:var(--gold)"></i>Gulberg III, Lahore, Punjab, Pakistan</li>
+        <li style="display:flex;gap:8px;margin-bottom:10px;font-size:14px;"><i class="fas fa-phone mt-1" style="color:var(--gold)"></i>+92 300 1234567</li>
+        <li style="display:flex;gap:8px;margin-bottom:10px;font-size:14px;"><i class="fas fa-envelope mt-1" style="color:var(--gold)"></i>hello@feastroyalpk.com</li>
+        <li style="display:flex;gap:8px;font-size:14px;"><i class="fas fa-clock mt-1" style="color:var(--gold)"></i>Daily: 10am – 11pm</li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <p>© 2025 FeastRoyal. All Rights Reserved.</p>
+    <div class="pay-icons">
+      <i class="fab fa-cc-visa"></i>
+      <i class="fab fa-cc-mastercard"></i>
+      <i class="fab fa-cc-paypal"></i>
+    </div>
+  </div>
+</footer>
+
+<div id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg">Added!</span></div>
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart-common.js"></script>
+<script src="assets/js/auth-ui.js"></script>
+<script>
+  // Featured dishes now come from the backend (/api/menu) instead of a hardcoded array.
+  const FEATURED_IDS = [1, 5, 7, 3];
+
+  function starsHTML(r) {
+    return [1,2,3,4,5].map(i=>`<i class="fa${i<=Math.floor(r)?'s':'r'} fa-star"></i>`).join('');
+  }
+
+  function dishCard(d) {
+    return `<div class="col-sm-6 col-lg-3">
+      <div class="dish-card">
+        <div class="dish-img">
+          <img src="${d.img}" alt="${d.name}" loading="lazy"/>
+          ${d.badge?`<span class="dish-badge${d.badge==='New'?' new-badge':''}">${d.badge}</span>`:''}
+          <div class="dish-actions">
+            <button class="da-btn" onclick="addToWish(${d.id},'${d.name}')" title="Wishlist"><i class="fas fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="dish-body">
+          <div class="dish-cat">${d.cat}</div>
+          <div class="dish-name">${d.name}</div>
+          <div class="dish-stars">${starsHTML(d.rating)}<span>(${d.rev})</span></div>
+          <div class="dish-footer">
+            <div class="dish-price">$${d.price}${d.old?`<span class="old-p">$${d.old}</span>`:''}</div>
+            <button class="btn-add-cart" onclick="handleAddToCart(${d.id},'${d.name}')" title="Add to cart"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  async function loadFeatured() {
+    const dishes = await getMenu();
+    const featured = FEATURED_IDS.map(id => dishes.find(d => d.id === id)).filter(Boolean);
+    document.getElementById('featuredDishes').innerHTML = featured.map(dishCard).join('');
+  }
+  loadFeatured();
+
+  // ── CART ──
+  refreshCartBadge();
+
+  function showToast(msg) {
+    document.getElementById('toastMsg').textContent = msg;
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  async function handleAddToCart(id, name) {
+    await addToCart(id);
+    showToast(`"${name}" added to cart!`);
+  }
+
+  function addToWish(id, name) {
+    showToast(`"${name}" saved to favourites!`);
+  }
+
+  // ── COUNTDOWN ──
+  (function(){
+    let end = parseInt(localStorage.getItem('fr_timer') || '0');
+    if(!end || end < Date.now()) { end = Date.now() + 12 * 3600000; localStorage.setItem('fr_timer', end); }
+    setInterval(()=>{
+      const d = end - Date.now();
+      if(d<=0) return;
+      document.getElementById('th').textContent = String(Math.floor(d/3600000)).padStart(2,'0');
+      document.getElementById('tm').textContent = String(Math.floor((d%3600000)/60000)).padStart(2,'0');
+      document.getElementById('ts').textContent = String(Math.floor((d%60000)/1000)).padStart(2,'0');
+    }, 1000);
+  })();
+
+  window.addEventListener('scroll', ()=>{
+    document.getElementById('scrollTop').classList.toggle('show', scrollY > 400);
+  });
+
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Auth dropdown
+  function toggleAuthMenu(e) {
+    e.stopPropagation();
+    document.getElementById('authMenu').classList.toggle('open');
+  }
+  document.addEventListener('click', () => {
+    document.getElementById('authMenu').classList.remove('open');
+  });
+</script>
+</body>
+</html>

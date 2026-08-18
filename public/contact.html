@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — FeastRoyal</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    .contact-wrap { max-width:1000px; margin:0 auto; padding:0 16px; }
+    .contact-card {
+      background:var(--dark2); border:1px solid var(--border);
+      border-radius:8px; padding:44px; box-shadow:var(--shadow-lg);
+    }
+    .contact-info-item { display:flex; gap:14px; align-items:flex-start; margin-bottom:24px; }
+    .contact-info-icon {
+      width:44px; height:44px; border-radius:var(--radius); flex-shrink:0;
+      background:rgba(201,168,76,0.08); border:1px solid var(--border);
+      display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:16px;
+    }
+    .contact-info-item h5 { font-size:1rem; color:var(--text); margin-bottom:4px; }
+    .contact-info-item p { font-size:13px; color:var(--text-muted); margin:0; }
+    textarea.form-input { resize:vertical; min-height:120px; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="main-navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="brand-icon"><i class="fas fa-crown"></i></div>
+      Feast<span>Royal</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html">Cart</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="cart.html" class="nav-icon-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge-num" id="cartBadge">0</span>
+      </a>
+      <div class="auth-dropdown" id="authDropdown">
+        <button class="btn-nav-cta" onclick="toggleAuthMenu(event)">Account <i class="fas fa-chevron-down" style="font-size:10px;margin-left:4px;"></i></button>
+        <div class="auth-menu" id="authMenu">
+          <a href="login.html" class="auth-menu-item"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+          <a href="register.html" class="auth-menu-item"><i class="fas fa-user-plus"></i> Sign Up</a>
+        </div>
+      </div>
+      <button class="nav-toggler" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero" style="padding-top:120px;padding-bottom:30px;">
+  <span class="sec-label">Get In Touch</span>
+  <h1 class="sec-title">Contact <em>Us</em></h1>
+  <p>Questions, feedback, or catering enquiries — we'd love to hear from you.</p>
+</div>
+
+<section class="py-4" style="background:var(--black); min-height:60vh;">
+  <div class="container contact-wrap">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><h5>Our Location</h5><p>Gulberg III, Lahore, Punjab, Pakistan</p></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+          <div><h5>Phone</h5><p>+92 300 1234567</p></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+          <div><h5>Email</h5><p>hello@feastroyalpk.com</p></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+          <div><h5>Hours</h5><p>Daily, 11:00 AM – 1:00 AM</p></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="contact-card">
+          <div id="alertOk" class="alert-ok"><i class="fas fa-check-circle me-2"></i><span id="okMsg"></span></div>
+          <div id="alertErr" class="alert-err"><i class="fas fa-exclamation-circle me-2"></i><span id="errMsg"></span></div>
+
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" id="cName" placeholder="Full name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="cEmail" placeholder="you@example.com"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-input" id="cMessage" placeholder="How can we help?"></textarea>
+          </div>
+          <button class="btn-gold" onclick="handleContact()"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="f-brand-name"><i class="fas fa-crown" style="color:var(--gold);font-size:1.2rem;"></i>Feast<span>Royal</span></div>
+      <p class="f-desc">Premium food ordering platform. Restaurant-quality meals delivered to your door in 30 minutes or less.</p>
+    </div>
+    <div>
+      <div class="f-head">Navigate</div>
+      <ul class="f-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-head">Account</div>
+      <ul class="f-links">
+        <li><a href="login.html">Sign In</a></li>
+        <li><a href="register.html">Sign Up</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-head">Contact</div>
+      <ul class="f-links" style="color:var(--text-muted);">
+        <li style="font-size:14px;margin-bottom:8px;"><i class="fas fa-phone me-2" style="color:var(--gold)"></i>+92 300 1234567</li>
+        <li style="font-size:14px;"><i class="fas fa-envelope me-2" style="color:var(--gold)"></i>hello@feastroyalpk.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <p>© 2025 FeastRoyal. All Rights Reserved.</p>
+    <div class="pay-icons"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-paypal"></i></div>
+  </div>
+</footer>
+
+<div id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart-common.js"></script>
+<script src="assets/js/auth-ui.js"></script>
+<script>
+  refreshCartBadge();
+
+  function showToast(msg) {
+    document.getElementById('toastMsg').textContent = msg;
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 3000);
+  }
+
+  async function handleContact() {
+    const name = document.getElementById('cName').value.trim();
+    const email = document.getElementById('cEmail').value.trim();
+    const message = document.getElementById('cMessage').value.trim();
+    const errBox = document.getElementById('alertErr');
+    const okBox = document.getElementById('alertOk');
+    errBox.style.display = 'none';
+    okBox.style.display = 'none';
+
+    if (!name || !email || !message) {
+      document.getElementById('errMsg').textContent = 'Please fill in all fields.';
+      errBox.style.display = 'block';
+      return;
+    }
+
+    try {
+      const data = await apiFetch('/contact', { method:'POST', body: JSON.stringify({ name, email, message }) });
+      document.getElementById('okMsg').textContent = data.message || 'Message sent!';
+      okBox.style.display = 'block';
+      document.getElementById('cName').value = '';
+      document.getElementById('cEmail').value = '';
+      document.getElementById('cMessage').value = '';
+      showToast('Message sent — thank you!');
+    } catch (e) {
+      document.getElementById('errMsg').textContent = e.message || 'Could not send message.';
+      errBox.style.display = 'block';
+    }
+  }
+
+  window.addEventListener('scroll',()=>{
+    document.getElementById('scrollTop').classList.toggle('show', scrollY>300);
+  });
+
+  function toggleAuthMenu(e) {
+    e.stopPropagation();
+    document.getElementById('authMenu').classList.toggle('open');
+  }
+  document.addEventListener('click', () => {
+    document.getElementById('authMenu').classList.remove('open');
+  });
+</script>
+</body>
+</html>

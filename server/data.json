@@ -1,0 +1,225 @@
+{
+  "users": [
+    {
+      "id": "u_1787037048757",
+      "name": "Areeba Asghar",
+      "email": "areeeba123435@gmail.com",
+      "phone": "03012344678",
+      "passwordHash": "$2a$10$jGzNkB.iOLjy3aBmqffOZeSPh8X.A7AkZ4IYtpP2QdRKkynzDaPdG",
+      "createdAt": "2026-08-18T07:10:48.881Z"
+    },
+    {
+      "id": "u_1787037382315",
+      "name": "Areeba Asghar",
+      "email": "areeeba12343567@gmail.com",
+      "phone": "030123446783",
+      "passwordHash": "$2a$10$rtek11fkm2KwIuRwqQuBPOFFvLsjml.uwLy.UaIedpQ47mbJc5Pye",
+      "createdAt": "2026-08-18T07:16:22.525Z"
+    }
+  ],
+  "carts": {
+    "u_1787037048757": [],
+    "u_1787037382315": []
+  },
+  "orders": [
+    {
+      "id": "ord_1787037056656",
+      "userId": "u_1787037048757",
+      "items": [
+        {
+          "dishId": 2,
+          "name": "Classic Smash Burger",
+          "price": 12,
+          "qty": 3
+        }
+      ],
+      "subtotal": 36,
+      "discount": 0,
+      "delivery": 0,
+      "total": 36,
+      "promoCode": null,
+      "status": "confirmed",
+      "createdAt": "2026-08-18T07:10:56.656Z"
+    },
+    {
+      "id": "ord_1787037389775",
+      "userId": "u_1787037382315",
+      "items": [
+        {
+          "dishId": 3,
+          "name": "Margherita Royale",
+          "price": 16,
+          "qty": 5
+        },
+        {
+          "dishId": 2,
+          "name": "Classic Smash Burger",
+          "price": 12,
+          "qty": 1
+        }
+      ],
+      "subtotal": 92,
+      "discount": 0,
+      "delivery": 0,
+      "total": 92,
+      "promoCode": null,
+      "status": "confirmed",
+      "createdAt": "2026-08-18T07:16:29.775Z"
+    }
+  ],
+  "contactMessages": [
+    {
+      "id": "msg_1787037074076",
+      "name": "areeba",
+      "email": "asdf@kmlm",
+      "message": "xdtfycyig uo",
+      "createdAt": "2026-08-18T07:11:14.076Z"
+    }
+  ],
+  "dishes": [
+    {
+      "id": 1,
+      "name": "Truffle Wagyu Burger",
+      "cat": "Burgers",
+      "price": 18,
+      "old": 24,
+      "rating": 4.9,
+      "rev": 132,
+      "badge": "Chef's Pick",
+      "desc": "Prime wagyu beef, black truffle aioli, aged cheddar on brioche bun.",
+      "img": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=250&fit=crop"
+    },
+    {
+      "id": 2,
+      "name": "Classic Smash Burger",
+      "cat": "Burgers",
+      "price": 12,
+      "old": 0,
+      "rating": 4.7,
+      "rev": 98,
+      "badge": "",
+      "desc": "Double smash patty, American cheese, pickles, secret sauce.",
+      "img": "https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&h=250&fit=crop"
+    },
+    {
+      "id": 3,
+      "name": "Margherita Royale",
+      "cat": "Pizza",
+      "price": 16,
+      "old": 22,
+      "rating": 4.7,
+      "rev": 156,
+      "badge": "",
+      "desc": "San Marzano tomatoes, buffalo mozzarella, fresh basil, EVOO.",
+      "img": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=250&fit=crop"
+    },
+    {
+      "id": 4,
+      "name": "Four Cheese Truffle",
+      "cat": "Pizza",
+      "price": 19,
+      "old": 26,
+      "rating": 4.8,
+      "rev": 89,
+      "badge": "Hot",
+      "desc": "Mozzarella, gorgonzola, pecorino, ricotta, truffle oil drizzle.",
+      "img": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=250&fit=crop"
+    },
+    {
+      "id": 5,
+      "name": "Dragon Roll Sushi",
+      "cat": "Sushi",
+      "price": 26,
+      "old": 34,
+      "rating": 4.9,
+      "rev": 203,
+      "badge": "New",
+      "desc": "Shrimp tempura, cucumber, topped with avocado and spicy mayo.",
+      "img": "https://images.unsplash.com/photo-1562802378-063ec186a863?w=400&h=250&fit=crop"
+    },
+    {
+      "id": 6,
+      "name": "Salmon Sashimi Platter",
+      "cat": "Sushi",
+      "price": 32,
+      "old": 42,
+      "rating": 5,
+      "rev": 77,
+      "badge": "Chef's Pick",
+      "desc": "Premium Atlantic salmon, served with wasabi, pickled ginger.",
+      "img": "https://images.unsplash.com/photo-1534482421-64566f976cfa?w=400&h=250&fit=crop"
+    },
+    {
+      "id": 7,
+      "name": "Lobster Bisque Pasta",
+      "cat": "Pasta",
+      "price": 22,
+      "old": 30,
+      "rating": 4.8,
+      "rev": 87,
+      "badge": "Popular",
+      "desc": "House-made tagliatelle, lobster bisque reduction, fresh herbs.",
+      "img": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=250&fit=crop"
+    },
+    {
+      "id": 8,
+      "name": "Carbonara Classico",
+      "cat": "Pasta",
+      "price": 14,
+      "old": 0,
+      "rating": 4.6,
+      "rev": 112,
+      "badge": "",
+      "desc": "Guanciale, Pecorino Romano, farm egg yolk, black pepper.",
+      "img": "https://images.unsplash.com/photo-1612874742237-6526221588e3?w=400&h=250&fit=crop"
+    },
+    {
+      "id": 9,
+      "name": "Crème Brûlée",
+      "cat": "Desserts",
+      "price": 10,
+      "old": 14,
+      "rating": 4.9,
+      "rev": 65,
+      "badge": "New",
+      "desc": "Classic French vanilla custard with caramelised sugar crust.",
+      "img": "https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=400&h=250&fit=crop"
+    },
+    {
+      "id": 10,
+      "name": "Chocolate Lava Cake",
+      "cat": "Desserts",
+      "price": 9,
+      "old": 13,
+      "rating": 4.8,
+      "rev": 148,
+      "badge": "Hot",
+      "desc": "Warm dark chocolate fondant with vanilla bean ice cream.",
+      "img": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&h=250&fit=crop"
+    },
+    {
+      "id": 11,
+      "name": "Royal Mojito",
+      "cat": "Drinks",
+      "price": 7,
+      "old": 0,
+      "rating": 4.7,
+      "rev": 201,
+      "badge": "",
+      "desc": "Fresh mint, lime, soda, brown sugar. Non-alcoholic premium.",
+      "img": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=250&fit=crop"
+    },
+    {
+      "id": 12,
+      "name": "Mango Lassi Supreme",
+      "cat": "Drinks",
+      "price": 6,
+      "old": 0,
+      "rating": 4.8,
+      "rev": 167,
+      "badge": "Popular",
+      "desc": "Thick mango, yoghurt, cardamom, rose water. Chilled fresh.",
+      "img": "https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=400&h=250&fit=crop"
+    }
+  ]
+}
